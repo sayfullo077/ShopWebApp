@@ -1,2 +1,0 @@
-api_keys=AQ.Ab8RN6LLuMWpe4p1PE1zsnCGoekb09BEqCuWv_nH8qztUad7BA
-project_number=9047925760

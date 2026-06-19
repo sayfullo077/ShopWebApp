@@ -8,6 +8,7 @@ import {
   type ProductInput,
 } from '../lib/sellerApi'
 import BackButton from '../components/BackButton'
+import PrimaryButton from '../components/PrimaryButton'
 
 interface Props {
   product: AdminProduct | null
@@ -57,7 +58,7 @@ export default function ProductForm({ product, onSaved, onCancel }: Props) {
         <BackButton onClick={onCancel} />
       </div>
 
-      <div className="scr-body" style={{ paddingBottom: 0, display: 'flex', flexDirection: 'column' }}>
+      <div className="scr-body">
         <h2 className="sel-h2" style={{ marginTop: 0 }}>{product ? 'Tahrirlash' : 'Yangi mahsulot'}</h2>
 
         <div className="field">
@@ -110,17 +111,9 @@ export default function ProductForm({ product, onSaved, onCancel }: Props) {
           Tepaga chiqarish (featured)
         </label>
 
-        {mutation.isError && <div className="err">{(mutation.error as Error).message}</div>}
-
-        <div className="pg-action" style={{ padding: '16px 12px 12px 12px', display: 'flex', justifyContent: 'center', marginTop: 12, marginBottom: 0, background: 'var(--bg)', borderTop: '1px solid var(--line)', position: 'sticky', bottom: 0, zIndex: 10 }}>
-          <button
-            onClick={() => mutation.mutate()}
-            disabled={!valid || mutation.isPending}
-            style={{ width: '65%', maxWidth: 280, padding: '12px 24px', background: valid ? '#fff' : '#f5f5f5', color: valid ? 'var(--blue)' : '#ccc', border: 'none', borderRadius: 6, cursor: valid ? 'pointer' : 'not-allowed', fontWeight: 500, fontSize: 15, boxShadow: valid ? '0 2px 4px rgba(0,0,0,0.08)' : 'none', transition: 'all 0.2s' }}
-          >
-            {mutation.isPending ? 'Saqlanyapti…' : 'Saqlash'}
-          </button>
-        </div>
+        {mutation.isError && (
+          <div className="err" style={{ marginBottom: 16 }}>{(mutation.error as Error).message}</div>
+        )}
       </div>
 
       {/* Kategoriya picker modal */}
@@ -162,6 +155,13 @@ export default function ProductForm({ product, onSaved, onCancel }: Props) {
           </div>
         </div>
       )}
+
+      <PrimaryButton
+        text={product ? 'Saqlash' : "Qo'shish"}
+        disabled={!valid}
+        busy={mutation.isPending}
+        onClick={() => mutation.mutate()}
+      />
     </div>
   )
 }

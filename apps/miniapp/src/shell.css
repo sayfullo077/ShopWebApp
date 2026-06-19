@@ -1,0 +1,145 @@
+/* 4-tab shell */
+.tab-page { padding-bottom: 78px; min-height: 100svh; }
+
+/* --- Telefon ramkasi (faqat brauzer dev) --- */
+.device-wrap {
+  min-height: 100svh; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #2a2f3a, #15171c);
+  padding: 18px;
+}
+.device {
+  position: relative; width: 384px; height: 832px; max-height: 94svh;
+  background: var(--page); border-radius: 46px; border: 12px solid #06070a;
+  overflow: hidden;
+  transform: translateZ(0); /* fixed elementlarni (TabBar) ramka ichida ushlaydi */
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 0 0 2px #2a2d34;
+}
+/* Scroll ichki qatlamda — TabBar (fixed) .device'ga mahkam, kontent mustaqil suriladi */
+.device-vp {
+  height: 100%; overflow-y: auto; overflow-x: hidden;
+  padding-top: 38px; /* notch / status zonasi */
+  scrollbar-width: none;
+}
+.device-vp::-webkit-scrollbar { display: none; }
+.device-vp .tab-page { min-height: calc(100% - 38px); }
+.device-notch {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+  width: 130px; height: 26px; background: #06070a;
+  border-radius: 0 0 16px 16px; z-index: 50;
+}
+/* Ramka tagidagi fixed elementlar ramka kengligiga moslashadi */
+.device .tabbar, .device .bottombar, .device .sf-cartbar { max-width: 100%; }
+
+/* --- Kebab (3-nuqta) menyu --- */
+.kebab {
+  position: fixed; top: 12px; right: 12px; z-index: 40;
+  width: 36px; height: 36px; border-radius: 50%; border: none;
+  background: var(--card); color: var(--ink); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 10px rgba(20, 40, 80, 0.18);
+}
+.kebab-backdrop { position: fixed; inset: 0; z-index: 38; }
+.kebab-menu {
+  position: fixed; top: 54px; right: 12px; z-index: 41;
+  background: var(--card); border-radius: 14px; padding: 6px;
+  box-shadow: 0 8px 30px rgba(20, 40, 80, 0.22); min-width: 180px;
+  border: 1px solid var(--line);
+}
+.kebab-menu button {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: transparent; border: none; padding: 11px 12px; border-radius: 10px;
+  font-size: 14px; color: var(--ink); cursor: pointer; font-family: inherit; text-align: left;
+}
+.kebab-menu button:hover { background: var(--thumb); }
+
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto;
+  display: flex; background: var(--card); border-top: 1px solid var(--line);
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); z-index: 20;
+}
+.tabbar > button {
+  flex: 1; border: none; background: transparent; color: var(--mut);
+  font-size: 10.5px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; font-family: inherit;
+}
+.tabbar > button.on { color: var(--blue); font-weight: 600; }
+.tabbar .ic { font-size: 20px; }
+
+/* Generic screen header */
+.pg-head { padding: 16px 16px 4px; }
+.pg-head h1 { margin: 0; font-size: 22px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.pg-head p { margin: 6px 0 0; font-size: 13px; color: var(--mut); line-height: 1.5; }
+
+.pg-body { padding: 12px 14px; }
+
+/* Bo'lim sarlavhasi (Katalog, Savdo...) */
+.sec-label { font-size: 12px; color: var(--mut); margin: 16px 6px 7px; font-weight: 500; }
+
+/* Do'kon boshidagi Ko'rish/Tahrirlash tugmalari */
+.shead-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: 38px; border: 1px solid var(--line); background: var(--card); color: var(--blue);
+  border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;
+}
+.shead-btn:active { background: var(--thumb); }
+
+/* Tab ekranlaridagi tugma (TabBar ustida emas, oqim ichida) */
+.pg-action { padding: 6px 14px 24px; }
+.pg-action .bigbtn { width: 100%; }
+
+/* Cards / setting rows */
+.card2 {
+  background: var(--card); border-radius: 16px; box-shadow: 0 2px 8px rgba(20,40,80,0.06);
+  overflow: hidden; margin-bottom: 12px;
+}
+.set-row {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+  border-bottom: 1px solid var(--line); cursor: pointer;
+}
+.set-row:last-child { border-bottom: none; }
+.set-ic {
+  width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center;
+  justify-content: center; font-size: 16px; background: var(--thumb); flex-shrink: 0;
+}
+.set-row .t { flex: 1; font-size: 14px; color: var(--ink); }
+.set-row .v { font-size: 13px; color: var(--mut); }
+.set-row .chev { color: var(--mut); font-size: 16px; }
+
+/* Empty state with action */
+.empty-cta { text-align: center; padding: 30px 20px; }
+.empty-cta .big { font-size: 40px; }
+.empty-cta p { color: var(--mut); font-size: 14px; margin: 10px 0 16px; }
+
+/* Premium */
+.prem-hero { text-align: center; padding: 18px 16px 6px; }
+.prem-hero .star { font-size: 40px; }
+.prem-hero h1 { margin: 6px 0 0; font-size: 22px; color: var(--blue); }
+
+.limit-card {
+  margin: 8px 14px; background: var(--card); border-radius: 14px; padding: 14px;
+  box-shadow: 0 2px 8px rgba(20,40,80,0.06);
+}
+.limit-card .lh { font-size: 13px; color: var(--mut); margin-bottom: 8px; }
+.limit-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink); padding: 4px 0; }
+
+.plans { display: flex; gap: 10px; padding: 10px 14px; }
+.plan {
+  flex: 1; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+  padding: 14px 8px; text-align: center; position: relative; cursor: pointer;
+}
+.plan.best { border: 2px solid var(--blue); }
+.plan .per { font-size: 13px; font-weight: 600; color: var(--blue); }
+.plan .pr { font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 6px; }
+.plan .old { font-size: 12px; color: var(--mut); text-decoration: line-through; }
+.plan .off {
+  position: absolute; top: -9px; right: 8px; background: #e8604c; color: #fff;
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 9px;
+}
+
+.feat { display: flex; align-items: center; gap: 10px; padding: 8px 18px; font-size: 14px; color: var(--ink); }
+.feat .fi { color: #31a24c; font-size: 16px; }
+
+.prem-badge {
+  margin: 14px; background: linear-gradient(135deg, var(--blue-2), var(--blue)); color: #fff;
+  border-radius: 16px; padding: 16px; text-align: center;
+}

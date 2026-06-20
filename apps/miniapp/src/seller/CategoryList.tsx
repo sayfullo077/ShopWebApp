@@ -4,6 +4,13 @@ import { Plus, Search } from 'lucide-react'
 import { fetchCustomCategories, createCustomCategory, updateCustomCategory, deleteCustomCategory } from '../lib/sellerApi'
 import BackButton from '../components/BackButton'
 
+// Xato obyekti string yoki Error bo'lishi mumkin — ko'rsatish uchun matnga aylantiramiz
+function errorMessage(err: unknown): string {
+  if (err instanceof Error) return err.message || 'Xato'
+  if (typeof err === 'string') return err || 'Xato'
+  return 'Xato'
+}
+
 function CategoryList({ onBack, onChanged }: { onBack: () => void; onChanged: () => void }) {
   const { data: categories = [], refetch } = useQuery({ 
     queryKey: ['customCategories'], 
@@ -32,8 +39,8 @@ function CategoryList({ onBack, onChanged }: { onBack: () => void; onChanged: ()
       refetch()
       onChanged()
     },
-    onError: (err: any) => {
-      setError(err.message || 'Xato')
+    onError: (err: unknown) => {
+      setError(errorMessage(err))
     }
   })
 
@@ -50,8 +57,8 @@ function CategoryList({ onBack, onChanged }: { onBack: () => void; onChanged: ()
       refetch()
       onChanged()
     },
-    onError: (err: any) => {
-      setError(err.message || 'Xato')
+    onError: (err: unknown) => {
+      setError(errorMessage(err))
     }
   })
 
@@ -65,8 +72,8 @@ function CategoryList({ onBack, onChanged }: { onBack: () => void; onChanged: ()
       refetch()
       onChanged()
     },
-    onError: (err: any) => {
-      setError(err.message || 'Xato')
+    onError: (err: unknown) => {
+      setError(errorMessage(err))
     }
   })
 
